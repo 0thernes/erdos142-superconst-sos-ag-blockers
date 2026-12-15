@@ -1,0 +1,26 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: SuperconstSoS ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\18_superconst_sos_ag_blockers_and_atlas
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (1.32s)
+'SuperconstSoS.FourierLasserre.crossing_and_col_counts' depends on axioms: [propext, Quot.sound]
+'SuperconstSoS.FourierLasserre.vandermonde_4x4_exact_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperconstSoS.FourierLasserre.c3_lift_over_64_orders' does not depend on any axioms
+'SuperconstSoS.FourierLasserre.superconst_sos_blindness_law' depends on axioms: [propext, Quot.sound]
+'SuperconstSoS.AffineBlockers.affine_hyperplane_quadratic_blocker_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SuperconstSoS.AffineBlockers.ag37_blocker_ge_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperconstSoS.AffineBlockers.ag45_blocker_ge_277' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperconstSoS.AffineBlockers.blocker_excess_margins' does not depend on any axioms
+'SuperconstSoS.FrontierSubpokes.e2_group_axioms_and_exp4' does not depend on any axioms
+'SuperconstSoS.FrontierSubpokes.e2_no_distinct_right5AP' does not depend on any axioms
+'SuperconstSoS.FrontierSubpokes.arf_witt_order32_certified' does not depend on any axioms
+'SuperconstSoS.FrontierSubpokes.coset_lift_44_and_nof_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (1.64s)
+[PASS] leanchecker --fresh SuperconstSoS: exit=0 (75.33s)
+[PASS] leanexport (16,256,457 B in 1.89s) -> nanoda_bin 0.4.19 (Rust kernel, 12 decls, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (4.13s)
+       nanoda output: Checked 3118 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 1.28s): _tamper_audit_tmp.lean:3:2: error: Tactic `decide` proved that the proposition
+[PASS] Independent Python oracle: exit=0 (0.16s)

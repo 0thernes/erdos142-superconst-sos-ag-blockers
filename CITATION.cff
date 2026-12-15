@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this formalization or preprint, please cite it as below."
+type: software
+title: "A 10^{64.3}x Sharpening of the Order-3 Fourier-Lasserre Constant, Super-Constant SoS Blindness, Zero-Search Affine Geometry Blocker Records (alpha_7(AG(3,7)) <= 250, alpha_5(AG(4,5)) <= 348), Order-32 Arf-Witt Resonance, and Twisted Coset Lifts"
+version: "1.0.0"
+date-released: "2026-12-15"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos142-superconst-sos-ag-blockers"
+keywords:
+  - "Erdos Problem 142"
+  - "Lean 4"
+  - "formal verification"
+  - "additive combinatorics"

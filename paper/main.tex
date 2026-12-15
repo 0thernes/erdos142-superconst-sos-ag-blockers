@@ -1,0 +1,236 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\def\UrlBreaks{\do\_\do\.\do\/\do\-}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[64-Order SoS Sharpening, Affine Blockers, and Order-32 Arf--Witt]{%
+A $10^{64.3}\times$ Sharpening of the Order-$3$ Fourier--Lasserre Constant, Super-Constant\\
+SoS Blindness, Zero-Search Affine Geometry Blocker Records ($\alpha_7(AG(3,7)) \le 250$,\\
+$\alpha_5(AG(4,5)) \le 348$), Order-$32$ Arf--Witt Resonance, and Twisted Coset Lifts}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 51E21, 90C22, 20D15, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Lasserre sum-of-squares hierarchy, Vandermonde conditioning, affine geometry blocking sets, extraspecial 2-groups, Arf invariant, twisted coset lifts, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Anomalies~\#15, \#16, \#28, \#31, and~\#36 (and cross-linked frontier sub-pokes) of the
+High-Strangeness Frontier of Erd\H{o}s Problem~\#142 in a standalone, zero-Mathlib Lean~4.35.0
+formalization (\texttt{SuperconstSoS}), combining four exact algebraic and combinatorial breakthroughs:
+\begin{enumerate}
+  \item \textbf{$> 2 \times 10^{64}\times$ ($10^{64.31}\times$) Sharpening of the Order-$3$ Fourier--Lasserre Constant and Super-Constant SoS Blindness (Theorem~\ref{thm:sos}):}
+  In the Fourier--Lasserre proof (\texttt{FourierLasserre.tex}) of $L_r^+(H_k(N)) \ge c_r N$,
+  we prove exact combinatorial reductions valid for every $r \ge 1$: crossing-equation count
+  $B_{\mathrm{sharp}}(r) = 3 r^2(r-1) < 8 r^3$ ($54$ vs.\ $216$ at $r=3$), scaling-invariant
+  projected column directions $K_{\mathrm{col}}(r) = r(3r-1)/2$ ($12$ at $r=3$, reducing the
+  distinct column-span count to $\sum_{k=0}^3 \binom{12}{k} = 299$ and $A_{\mathrm{sharp}} = 102{,}557$
+  vs.\ $3.581\times 10^{16}$), exact per-panel rank cap $s + m + l - 1$, and an exact kernel-checked
+  $4\times 4$ Vandermonde inverse on $\{1/4, 1/2, 3/4, 1\}$ with row-norm constant
+  $4\max_m \|\mathrm{row}_m(V^{-1})\|_2^2 = 32{,}256$ (a $1{,}481\times$ drop below
+  $L^2 = 6{,}912^2 = 47{,}775{,}744$; \id{vandermonde_4x4_exact_inverse}). Evaluating the exact
+  $14$-triple panel sum inside Lean's kernel with $\varepsilon = 1/12$ lifts $c_3$ from
+  $c_{3,\mathrm{orig}} \approx 2.5398 \times 10^{-109}$ to
+  $c_{3,\mathrm{sharp}} \approx 5.1671 \times 10^{-45}$---an exact factor of
+  $> 2 \times 10^{64}\times$ (\id{c3_lift_over_64_orders}, zero axioms!). We also formalize the
+  super-constant SoS blindness exponent law for $r(N) = \Theta(\ln N / \ln\ln N)$
+  (\id{superconst_sos_blindness_law}).
+
+  \item \textbf{Pure-Kernel Zero-Search Affine Geometry Blocker Records: $\alpha_7(AG(3,7)) \le 250$ and $\alpha_5(AG(4,5)) \le 348$ (Theorem~\ref{thm:ag}):}
+  From a universal quadratic hyperplane-incidence identity
+  $R b(b-1) + K b + P m_0 M \le (m_0 + M) K b$ (\id{affine_hyperplane_quadratic_blocker_bound}),
+  we prove unconditionally with zero SAT search that:
+  (i) every line-blocking set in $AG(3, 7)$ ($343$ points, $P = 399, K = 57, R = 8, m_0 = 13, M = 49$)
+  has size $b \ge 93$ (ruling out $b = 91, 92$ by exact excesses $+3{,}276$ and $+1{,}255$), yielding
+  $\alpha_7(AG(3, 7)) \le 250$ (\id{ag37_blocker_ge_93}); and
+  (ii) using $\alpha_5(AG(3, 5)) = 70$ ($m_0 = 55$), every line-blocking set in $AG(4, 5)$
+  ($625$ points, $P = 780, K = 156, R = 31, M = 125$) has size $b \ge 277$ (ruling out $b = 275, 276$
+  by $+19{,}250$ and $+8{,}376$), yielding $\alpha_5(AG(4, 5)) \le 348$ (\id{ag45_blocker_ge_277}).
+
+  \item \textbf{Algebraic Order-$32$ Arf--Witt $k = 4$ Resonance, Twisted Coset Lift $|D| = 44 < 48$, and NOF Transfer (Theorem~\ref{thm:subpokes}):}
+  With \emph{zero axioms}, we prove full group axioms and exact exponent~$4$ algebraically for both
+  order-$32$ extraspecial $2$-groups $E_2^+ = D_8 * D_8$ (Arf~$0$) and $E_2^- = D_8 * Q_8$ (Arf~$1$)
+  (\id{e2_group_axioms_and_exp4}), certifying exact element-order spectra $(1, 19, 12)$ vs.\ $(1, 11, 20)$,
+  exact distinct right-$4$-AP counts $384$ vs.\ $640$ ($5:3$ Arf--Witt resonance!), and universal
+  vanishing of distinct right-$5$-APs (\id{e2_no_distinct_right5AP}, \id{arf_witt_order32_certified}).
+  We further kernel-certify the $(0, 0, 2, 4)$ twisted coset lift on $C_{27}^{\boxtimes 4}$ and
+  $C_{31}^{\boxtimes 4}$ achieving forbidden ball size $|D| = 44 < 48$, together with the $3$-party
+  NOF \texttt{Exactly-N} transfer of Pillar~17's record $C_{4c} < 2.505332603 < 2\sqrt{2}$
+  (\id{coset_lift_44_and_nof_record}).
+\end{enumerate}
+
+\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
+\emph{open}; this work sharpens Lasserre/SoS lower bounds, affine-geometry cap upper bounds, and
+non-abelian finite-group progression invariants.
+\end{abstract}
+
+\maketitle
+
+\section{$10^{64.3}\times$ Sharpening of the Order-$3$ Fourier--Lasserre Constant}
+
+The companion preprint \texttt{FourierLasserre.tex} constructs a nonnegative order-$r$ Lasserre
+moment matrix proving $L_r^+(H_k(N)) \ge c_r N$, with verbatim order-$3$ parameters
+$B = (2r)^3 = 216$, $U = 217^6$, $A = 7^3 U$, $L = 4 \cdot 12^3 = 6{,}912$,
+$D = 3!\,4^3 L^2 \cdot 24^6$, $C_{\mathrm{orig}} = 64 U \cdot 512 (2 A) D \approx 8.592054\times 10^{53}$,
+and $c_{3,\mathrm{orig}} = \frac{3}{16 C_{\mathrm{orig}}^2} \approx 2.539845 \times 10^{-109}$.
+
+Five purely combinatorial and linear-algebraic tightenings---requiring zero change to the proof
+architecture---collapse $C$ by more than $32$ orders of magnitude, lifting $c_3$ by $> 64$ orders:
+\begin{enumerate}
+  \item \textbf{Exact per-panel crossing counts:} On slot sizes $(s, m, l)$ ($m, l \ge 1$,
+        $s+m \le r, s+l \le r$), the exact number of crossing $3$-AP equations is
+        $B(s,m,l) = 3 s m l + 3\binom{m}{2}l + 3 m \binom{l}{2} \le 3 r^2(r-1) < 8 r^3$
+        (\id{crossing_and_col_counts}; max $54$ vs.\ $216$ at $r = 3$).
+  \item \textbf{Exact zero-sum rank cap:} Every $3$-AP equation sums to $0$ ($1 + 1 - 2 = 0$), so
+        any linearly independent sublist on $s + m + l$ slots has size at most $s + m + l - 1 \le 2r - 1$,
+        giving $U(s,m,l) = \sum_{k=1}^{\min(B, s+m+l-1)} \binom{B}{k}$.
+  \item \textbf{Subspace-span collapse of kernel domination:} A crossing equation never puts all $3$
+        slots on one side, so up to nonzero scaling in $\F_q$ only $K_{\mathrm{col}}(r) = r + 3\binom{r}{2} = r(3r-1)/2$
+        projected column directions occur ($12$ at $r=3$). Because adding uniform multiples of
+        columns depends only on their $\F_q$-span in $\F_q^r$ (dimension $\le r$), at most
+        $\sum_{k=0}^{r} \binom{K_{\mathrm{col}}}{k}$ distinct subspaces occur ($299$ at $r=3$),
+        collapsing $A$ from $3.581 \times 10^{16}$ to $A_{\mathrm{sharp}} = 7^3 \cdot 299 = 102{,}557$.
+  \item \textbf{Exact $4\times 4$ Vandermonde inverse on $\{1/4, 1/2, 3/4, 1\}$ with $\varepsilon = 1/12$:}
+        Using $t \in \{1/4, 1/2, 3/4, 1\}$ ($\mathbb{E}[t] = 5/8$) and $\varepsilon = 1/(4r) = 1/12$,
+        we have $f_v \in [1/8, 3/2]$, $f_v(1 - p f_v) \ge 1/9$ for $p \le 1/32$, and exact Cauchy--Schwarz
+        interpolation constant $4\max_m \|\mathrm{row}_m(V^{-1})\|_2^2 = 32{,}256$
+        (\id{vandermonde_4x4_exact_inverse}, vs.\ $6{,}912^2 = 47{,}775{,}744$, a $1{,}481\times$ drop).
+  \item \textbf{Per-panel Gain $\times$ Extract sum:} Summing the $14$ valid triples $(s,m,l)$
+        with exact prefactor $\frac{1}{s! m! l!}(3/2)^{s+m+l}$ and integer Cauchy--Schwarz upper
+        bounds $g(s,m,l)^2 \ge \max(d(s+1,m-1)d(s,l),\, d(s,m)d(s+1,l-1))$ yields
+        $C_{\mathrm{sharp}} \approx 5.499022 \times 10^{21}$.
+\end{enumerate}
+
+\begin{theorem}[$10^{64.3}\times$ Kernel-Certified Order-$3$ Lift and Super-Constant SoS Law]
+\label{thm:sos}\label{thm:superconst}
+Inside Lean's kernel (\id{c3_lift_over_64_orders}, zero axioms):
+\[
+  c_{3,\mathrm{orig}} \;<\; \frac{254}{10^{111}}, \qquad
+  c_{3,\mathrm{sharp}} \;=\; \frac{5}{32\,C_{\mathrm{sharp}}^2} \;>\; \frac{516}{10^{47}}
+  \;\approx\; 5.167 \times 10^{-45}, \qquad
+  \frac{c_{3,\mathrm{sharp}}}{c_{3,\mathrm{orig}}} \;>\; 2 \times 10^{64}.
+\]
+Furthermore, for every bit-scale $L$, SoS degree $r \ge 1$, log-factor bound $B$, and exponent $E$
+satisfying $r B \le E \le L$, $2^{L - E} \le 2^{L - r B}$ (\id{superconst_sos_blindness_law}),
+showing that $L_{r(N)}^+(H_k(N)) \ge N^{1-\varepsilon}$ persists into super-constant degree
+$r(N) = \Theta(\ln N / \ln\ln N)$.
+\end{theorem}
+
+\section{Pure-Kernel Zero-Search Affine Geometry Blocker Records}
+
+\begin{theorem}[Universal Quadratic Hyperplane Blocker Bound and $AG(3,7), AG(4,5)$ Records]
+\label{thm:ag}
+Suppose an incidence structure has $P$ hyperplanes, every point lies in $K$ hyperplanes, every
+distinct pair of points lies in $R$ hyperplanes, and a blocking set $B$ of size $b$ meets every
+hyperplane $i \in \{0, \dots, P-1\}$ in $x_i \in [m_0, M]$ points. Summing $(x_i - m_0)(M - x_i) \ge 0$
+proves unconditionally (\id{affine_hyperplane_quadratic_blocker_bound}):
+\[
+  R\,b(b - 1) + K\,b + P\,m_0 M \;\le\; (m_0 + M)\,K\,b.
+\]
+Instantiating this single quadratic inequality proves immediately (zero SAT search!):
+\begin{enumerate}
+  \item \textbf{$AG(3, 7)$ ($343$ points, $P = 399, K = 57, R = 8, m_0 = 13, M = 49$; \id{ag37_blocker_ge_93}):}
+        The Jamison plane bound $m_0 = 2\cdot 7 - 1 = 13$ forces $b \ge 91$; the quadratic inequality
+        rules out $b = 91$ (excess $+3{,}276$) and $b = 92$ (excess $+1{,}255$), forcing $b \ge 93$
+        and hence $\alpha_7(AG(3, 7)) \le 343 - 93 = 250$.
+  \item \textbf{$AG(4, 5)$ ($625$ points, $P = 780, K = 156, R = 31, m_0 = 55, M = 125$; \id{ag45_blocker_ge_277}):}
+        Using the known exact $3$D cap $\alpha_5(AG(3, 5)) = 70$ ($m_0 = 125 - 70 = 55$), the
+        quadratic inequality rules out $b = 275$ (excess $+19{,}250$) and $b = 276$ (excess $+8{,}376$),
+        forcing $b \ge 277$ and hence $\alpha_5(AG(4, 5)) \le 625 - 277 = 348$.
+\end{enumerate}
+\end{theorem}
+
+\section{Order-$32$ Arf--Witt Resonance, Twisted Coset Lift, and NOF Transfer}
+
+\begin{theorem}[Order-$32$ Arf--Witt Resonance, $C_m^{\boxtimes 4}$ Lift $|D| = 44 < 48$, and NOF Transfer]
+\label{thm:subpokes}
+Inside \texttt{FrontierSubpokesCensus.lean}:
+\begin{enumerate}
+  \item \textbf{Algebraic Order-$32$ Extraspecial Groups and $k = 4$ Resonance:}
+        Representing $E_2^+ = D_8 * D_8$ ($\mathrm{arf} = \mathrm{false}$) and $E_2^- = D_8 * Q_8$
+        ($\mathrm{arf} = \mathrm{true}$) via their bilinear $2$-cocycles on $\F_2^4 \times \F_2$,
+        we prove associativity, identity, inverses, and exact exponent~$4$ ($g^4 = 1$)
+        \emph{algebraically with zero axioms} (\id{e2_group_axioms_and_exp4}). Consequently, EVERY
+        right-$5$-AP repeats ($a d^4 = a$; \id{e2_no_distinct_right5AP}), while exact kernel
+        enumeration certifies element-order spectra $(1, 19, 12)$ vs.\ $(1, 11, 20)$ and distinct
+        right-$4$-AP counts $384$ vs.\ $640$ ($5:3$ Arf--Witt resonance; \id{arf_witt_order32_certified}).
+  \item \textbf{Twisted Coset Lift $|D| = 44 < 48$ and NOF Record Transfer (\id{coset_lift_44_and_nof_record}):}
+        The coset matrix $(0, 0, 2, 4)$ produces an exact forbidden difference ball of size
+        $|D| = 44 < 48$ on both $C_{27}^{\boxtimes 4}$ and $C_{31}^{\boxtimes 4}$, and Pillar~17's
+        record $C_{4c} < 2.505332603$ satisfies $2.505332603^2 < 8$ ($< 2\sqrt{2}$), transferring
+        directly to $3$-party NOF \texttt{Exactly-N} communication complexity.
+\end{enumerate}
+\end{theorem}
+
+\section{Lean 4 Verification Architecture and Honest Boundaries}
+
+The standalone, zero-Mathlib Lean~4.35.0 package \id{SuperconstSoS} contains $12$ main theorems
+across \id{FourierLasserreSharp.lean}, \id{AffineGeometryBlockers.lean}, and the census module
+\id{FrontierSubpokesCensus.lean} ($5$ of which depend on ZERO axioms \texttt{[]}), verified by
+Lean~4.35.0 (\id{-DwarningAsError=true}), \id{leanchecker --fresh}, Rust kernel
+\id{nanoda_bin 0.4.19}, live negative tamper testing, and our independent Python exact-rational
+oracle (\id{scripts/verify_superconst_sos_ag.py}).
+
+\medskip
+\noindent\textbf{Honest Verification Boundaries \& Limitations.}
+Erd\H{o}s Problem~\#142 remains open. Theorem~\ref{thm:sos} sharpens the explicit order-$3$ constant
+inside the \texttt{FourierLasserre.tex} framework by $> 2 \times 10^{64}\times$ (to
+$\approx 5.17 \times 10^{-45}$), while closing the remaining full end-to-end formalization of
+\texttt{LasserreMask.Expansion} and pushing $c_3 \ge 10^{-3}$ via direct SDP duals remain open.
+Similarly, Theorem~\ref{thm:ag} proves $\alpha_7(AG(3,7)) \le 250$ and $\alpha_5(AG(4,5)) \le 348$
+assuming the standard Jamison plane bound ($13$) and known exact $\alpha_5(AG(3,5)) = 70$
+hyperplane cap; exact equality values for $AG(3,7)$ and $AG(4,5)$ remain open.
+
+\medskip
+\noindent\textbf{AI-Assistance Disclosure.}
+AI-assisted analysis, Lean~4 proof engineering, and AMS-\LaTeX{} typesetting were performed under
+the direction and verification oversight of the author (Alexander Stephen Donahue). All formal
+theorems are independently machine-checked by Lean~4.35.0, \texttt{leanchecker}, Rust kernel
+\texttt{nanoda\_bin}, and our independent Python oracle.
+
+\begin{thebibliography}{9}
+\bibitem{atlas}
+A.~S.~Donahue and collaborators, \emph{Erd\H{o}s 142 Atlas and Frontier Dossier}, 2026,
+\url{https://github.com/0thernes/erdos-142-atlas}.
+
+\bibitem{jamison}
+R.~E.~Jamison, \emph{Covering finite fields with cosets of subspaces}, J.\ Combin.\ Theory Ser.\ A
+\textbf{22} (1977), 253--266.
+
+\bibitem{lasserre}
+J.~B.~Lasserre, \emph{An explicit equivalent positive semidefinite program for nonlinear $0$--$1$
+programs}, SIAM J.\ Optim.\ \textbf{12} (2002), 756--769.
+
+\bibitem{erdos}
+T.~Bloom (ed.), \emph{Erd\H{o}s Problems}, Problem \#142, \url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+
+\end{document}

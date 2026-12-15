@@ -1,0 +1,14 @@
+'SuperconstSoS.FourierLasserre.crossing_and_col_counts' depends on axioms: [propext, Quot.sound]
+'SuperconstSoS.FourierLasserre.vandermonde_4x4_exact_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperconstSoS.FourierLasserre.c3_lift_over_64_orders' does not depend on any axioms
+'SuperconstSoS.FourierLasserre.superconst_sos_blindness_law' depends on axioms: [propext, Quot.sound]
+'SuperconstSoS.AffineBlockers.affine_hyperplane_quadratic_blocker_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SuperconstSoS.AffineBlockers.ag37_blocker_ge_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperconstSoS.AffineBlockers.ag45_blocker_ge_277' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuperconstSoS.AffineBlockers.blocker_excess_margins' does not depend on any axioms
+'SuperconstSoS.FrontierSubpokes.e2_group_axioms_and_exp4' does not depend on any axioms
+'SuperconstSoS.FrontierSubpokes.e2_no_distinct_right5AP' does not depend on any axioms
+'SuperconstSoS.FrontierSubpokes.arf_witt_order32_certified' does not depend on any axioms
+'SuperconstSoS.FrontierSubpokes.coset_lift_44_and_nof_record' depends on axioms: [propext, Classical.choice, Quot.sound]

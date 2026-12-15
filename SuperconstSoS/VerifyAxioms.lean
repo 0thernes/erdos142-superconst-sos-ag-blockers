@@ -1,0 +1,14 @@
+import SuperconstSoS
+
+#print axioms SuperconstSoS.FourierLasserre.crossing_and_col_counts
+#print axioms SuperconstSoS.FourierLasserre.vandermonde_4x4_exact_inverse
+#print axioms SuperconstSoS.FourierLasserre.c3_lift_over_64_orders
+#print axioms SuperconstSoS.FourierLasserre.superconst_sos_blindness_law
+#print axioms SuperconstSoS.AffineBlockers.affine_hyperplane_quadratic_blocker_bound
+#print axioms SuperconstSoS.AffineBlockers.ag37_blocker_ge_93
+#print axioms SuperconstSoS.AffineBlockers.ag45_blocker_ge_277
+#print axioms SuperconstSoS.AffineBlockers.blocker_excess_margins
+#print axioms SuperconstSoS.FrontierSubpokes.e2_group_axioms_and_exp4
+#print axioms SuperconstSoS.FrontierSubpokes.e2_no_distinct_right5AP
+#print axioms SuperconstSoS.FrontierSubpokes.arf_witt_order32_certified
+#print axioms SuperconstSoS.FrontierSubpokes.coset_lift_44_and_nof_record
