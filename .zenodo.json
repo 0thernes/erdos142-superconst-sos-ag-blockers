@@ -1,7 +1,7 @@
 {
-  "title": "A 10^{64.3}x Sharpening of the Order-3 Fourier-Lasserre Constant, Super-Constant SoS Blindness, Zero-Search Affine Geometry Blocker Records (alpha_7(AG(3,7)) <= 250, alpha_5(AG(4,5)) <= 348), Order-32 Arf-Witt Resonance, and Twisted Coset Lifts",
+  "title": "Fourier and sum-of-squares estimates with affine geometry examples",
   "upload_type": "software",
-  "description": "A 10^{64.3}x Sharpening of the Order-3 Fourier-Lasserre Constant, Super-Constant SoS Blindness, Zero-Search Affine Geometry Blocker Records (alpha_7(AG(3,7)) <= 250, alpha_5(AG(4,5)) <= 348), Order-32 Arf-Witt Resonance, and Twisted Coset Lifts. Standalone zero-Mathlib Lean 4.35.0 formalization (SuperconstSoS, 12 kernel-audited main theorems covering Erdős Problem #142 High-Strangeness Anomalies #15, #16, #28, #31, and #36), verified by Lean 4.35.0 (-DwarningAsError=true), official leanchecker --fresh, independent Rust kernel nanoda_bin 0.4.19, live false-proposition tamper rejection, independent non-Lean computational oracle, and automated Ubuntu GitHub Actions CI. Includes frozen AMS-LaTeX white paper PDF, clean arXiv source bundle, SHA-256 checksum manifest, DigiCert RFC 3161 TSA timestamp, and Software Heritage archival snapshot (swh:1:snp:b9ff43b6eef0c36e4688ce078fc1e7a93535ce96). Authored by Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648; Independent Researcher, Spokane, Washington, USA). Transparent AI-assistance disclosure: AI-assisted mathematical exploration, Lean 4 proof engineering, oracle scripting, and LaTeX typesetting were conducted under human mathematical direction and independent multi-kernel verification. Preprint (not peer reviewed); Erdős Problem #142 remains strictly OPEN. Dual-licensed: Apache-2.0 (Lean proofs, scripts, manifests) and CC-BY-4.0 (manuscripts, PDFs, documentation).",
+  "description": "Fourier and sum-of-squares estimates with affine geometry examples. Lean 4.35.0 research software. Numerical comparisons of constants do not identify a best known bound. For the geometry examples, check separately the field, dimension and complement of each blocking set. AI-assisted preprint accompanying a study related to Erdős problem 142. No solution, priority or external peer review is claimed. Code under Apache-2.0 and papers under CC BY 4.0.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -23,11 +23,6 @@
     {
       "identifier": "https://github.com/0thernes/erdos142-superconst-sos-ag-blockers",
       "relation": "isSupplementTo",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://archive.softwareheritage.org/swh:1:snp:b9ff43b6eef0c36e4688ce078fc1e7a93535ce96",
-      "relation": "isIdenticalTo",
       "scheme": "url"
     }
   ],

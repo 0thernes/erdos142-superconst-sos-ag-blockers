@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this formalization or preprint, please cite it as below."
 type: software
-title: "A 10^{64.3}x Sharpening of the Order-3 Fourier-Lasserre Constant, Super-Constant SoS Blindness, Zero-Search Affine Geometry Blocker Records (alpha_7(AG(3,7)) <= 250, alpha_5(AG(4,5)) <= 348), Order-32 Arf-Witt Resonance, and Twisted Coset Lifts"
-version: "1.0.0"
-date-released: "2026-12-15"
+title: "Fourier and sum-of-squares estimates with affine geometry examples"
+version: "1.0.1"
+commit: "67dedcbb72b67de7c6e640f4cc588257a101fcc4"
+date-released: "2026-12-16"
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"

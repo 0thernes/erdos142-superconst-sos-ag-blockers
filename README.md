@@ -1,4 +1,11 @@
-# 10^{64.3}x SoS Sharpening, AG(3,7)/AG(4,5) Blockers & Order-32 Arf-Witt
+# Fourier and sum-of-squares estimates with affine geometry examples
+
+[Release evidence and replication](RELEASE_EVIDENCE.md) · [Library reports](SuperconstSoS/VerifyAxioms.lean) · [Comparator solution](lean/Solution.lean)
+
+**Scope of the current review.** Numerical comparisons of constants do not identify a best known bound. For the geometry examples, check separately the field, dimension and complement of each blocking set. The older study below includes historical terminology. The exact theorem statements determine the proof scope. This edition makes no claim of priority or independent peer review.
+
+## Original study
+
 
 **Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Repository:** [https://github.com/0thernes/erdos142-superconst-sos-ag-blockers](https://github.com/0thernes/erdos142-superconst-sos-ag-blockers)  
